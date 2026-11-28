@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "version": 1,
+    "firstRun": false,
+    "createdAt": 1795875733556
+  },
+  "users": {
+    "admin": {
+      "username": "admin",
+      "name": "المدير",
+      "role": "admin",
+      "salt": "62e86cc85c6b5794",
+      "hash": "52b9dba29d3d0c77f788c951aae9a46e1c05c8190d63ed1bd81bafb03df6cd85",
+      "createdAt": 1795875733556
+    },
+    "partner1": {
+      "username": "partner1",
+      "name": "الشريك 1",
+      "role": "partner",
+      "salt": "7cdf8691b232763c",
+      "hash": "5864306698c9cda7a60ec6ea5a8c62ef4717b65108d5fc5b7ad8af3390516fe5",
+      "createdAt": 1795875733556
+    },
+    "partner2": {
+      "username": "partner2",
+      "name": "الشريك 2",
+      "role": "partner",
+      "salt": "6038d946cfb86ec3",
+      "hash": "ccfbe5f644037b6ddee55e2ac8d189466f1d544b8f799779392b20c26b49be38",
+      "createdAt": 1795875733556
+    }
+  },
+  "tasks": [
+    {
+      "id": "mx0i30zs4xn1oi",
+      "firstName": "Mazin",
+      "email": "mazin0968852427@gmail.com",
+      "password": "Ma_0zin@",
+      "recoveryEmail": "mazin0968852427@gmail.com",
+      "reward": 0.18,
+      "assignee": "partner1",
+      "status": "pending",
+      "createdAt": 1795875801544,
+      "createdBy": "admin"
+    }
+  ],
+  "production": [],
+  "payouts": [],
+  "settings": {
+    "rate": 12000,
+    "dailyLimit": 3,
+    "split": {
+      "admin": 40,
+      "partner1": 30,
+      "partner2": 30
+    },
+    "binance": {
+      "uid": "",
+      "email": ""
+    }
+  }
+}
