@@ -17,7 +17,7 @@
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 
 :root{
-  --bg:#031d0b; /* لون الخلفية من الصورة */
+  --bg:#031d0b;
   --bg-2:#052410;
   --surface:#072e16;
   --surface-2:#09381b;
@@ -26,7 +26,7 @@
   --border-soft:#0b3f1f;
   --text:#e6f4ea;
   --muted:#83a890;
-  --accent:#5eea78; /* اللون الفسفوري من الشعار */
+  --accent:#5eea78;
   --accent-2:#22c55e;
   --success:#22c55e;
   --warn:#f59e0b;
@@ -414,7 +414,6 @@ main{
 <div id="loginView" class="login-wrap">
   <form class="login-card" data-form="login" autocomplete="on">
     <div class="brand">
-      <!-- شعار S-$ من الصورة -->
       <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M60 20H35C25 20 20 25 20 35C20 45 25 50 35 50H60C70 50 75 55 75 65C75 75 70 80 60 80H25" stroke="#5eea78" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
         <path d="M50 10V90" stroke="#5eea78" stroke-width="6" stroke-linecap="square"/>
@@ -590,11 +589,29 @@ function normalizeDB(d) {
 }
 
 async function loadDB() {
+  // 1. محاولة جلب البيانات من ملف scaleteam.json المرفوع بجانب index.html
+  try {
+    const response = await fetch('scaleteam.json?t=' + Date.now()); // منع الكاش
+    if (response.ok) {
+      const data = await response.json();
+      const normalized = normalizeDB(data);
+      // حفظ نسخة في المتصفح كاحتياط في حال انقطع الإنترنت لاحقاً
+      localStorage.setItem(DB_KEY, JSON.stringify(normalized));
+      console.log("تم تحميل البيانات بنجاح من scaleteam.json");
+      return normalized;
+    }
+  } catch (error) {
+    console.warn("لم يتم العثور على ملف scaleteam.json، سيتم استخدام البيانات المحلية.", error);
+  }
+
+  // 2. إذا لم يوجد الملف أو فشل الاتصال، نستخدم البيانات المحفوظة في المتصفح
   const raw = localStorage.getItem(DB_KEY);
   if (raw) {
     try { return normalizeDB(JSON.parse(raw)); }
     catch (e) { console.warn("تلف البيانات المحلية، جاري إعادة البناء.", e); }
   }
+
+  // 3. إنشاء قاعدة بيانات جديدة (أول مرة فقط)
   const fresh = await createDB();
   localStorage.setItem(DB_KEY, JSON.stringify(fresh));
   return fresh;
@@ -692,7 +709,7 @@ function openModal({ title, content, submitLabel = "حفظ", onSubmit, hideSubmi
     e.preventDefault();
     const form = e.target;
     const submitBtn = wrap.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true; // منع الضغط المزدوج
+    if (submitBtn) submitBtn.disabled = true;
 
     const fd = Object.fromEntries(new FormData(form).entries());
     try {
@@ -1595,12 +1612,12 @@ function exportJSON() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `scale-team-backup-${todayISO()}.json`;
+    a.download = `scaleteam.json`; // تم تسميته ليكون جاهزاً للرفع مباشرة
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
-    toast("تم تنزيل النسخة الاحتياطية", "success");
+    toast("تم تنزيل الملف، قم برفعه إلى GitHub باسم scaleteam.json", "success", 4000);
   } catch (e) {
     toast("فشل التصدير", "error");
   }
