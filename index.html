@@ -589,26 +589,25 @@ function normalizeDB(d) {
 }
 
 async function loadDB() {
-  // 1. محاولة جلب البيانات من ملف scaleteam.json المرفوع بجانب index.html
+  // 1. الأولوية القصوى للبيانات المحفوظة في المتصفح (حتى لا تضيع التعديلات)
+  const raw = localStorage.getItem(DB_KEY);
+  if (raw) {
+    try { return normalizeDB(JSON.parse(raw)); }
+    catch (e) { console.warn("تلف البيانات المحلية، جاري إعادة البناء.", e); }
+  }
+
+  // 2. إذا لم توجد بيانات محلية (أول تشغيل)، اجلب من ملف scaleteam.json
   try {
-    const response = await fetch('scaleteam.json?t=' + Date.now()); // منع الكاش
+    const response = await fetch('scaleteam.json?t=' + Date.now());
     if (response.ok) {
       const data = await response.json();
       const normalized = normalizeDB(data);
-      // حفظ نسخة في المتصفح كاحتياط في حال انقطع الإنترنت لاحقاً
       localStorage.setItem(DB_KEY, JSON.stringify(normalized));
       console.log("تم تحميل البيانات بنجاح من scaleteam.json");
       return normalized;
     }
   } catch (error) {
-    console.warn("لم يتم العثور على ملف scaleteam.json، سيتم استخدام البيانات المحلية.", error);
-  }
-
-  // 2. إذا لم يوجد الملف أو فشل الاتصال، نستخدم البيانات المحفوظة في المتصفح
-  const raw = localStorage.getItem(DB_KEY);
-  if (raw) {
-    try { return normalizeDB(JSON.parse(raw)); }
-    catch (e) { console.warn("تلف البيانات المحلية، جاري إعادة البناء.", e); }
+    console.warn("لم يتم العثور على ملف scaleteam.json، سيتم استخدام الإعدادات الافتراضية.", error);
   }
 
   // 3. إنشاء قاعدة بيانات جديدة (أول مرة فقط)
