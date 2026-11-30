@@ -17,8 +17,8 @@
       "username": "partner1",
       "name": "الشريك 1",
       "role": "partner",
-      "salt": "jcdf8691b232763c",
-      "hash": "5864306698c9cda7a60ec5ea5a8c62ef4717b65108d5fc5h7ad8af3390516fe5",
+      "salt": "a1b2c3d4e5f6a7b8",
+      "hash": "5864306698c9cda7a60ec5ea5a8c62ef4717b65108d5fc5a7ad8af3390516fe5",
       "createdAt": 1795875733556
     },
     "partner2": {
@@ -26,7 +26,7 @@
       "name": "الشريك 2",
       "role": "partner",
       "salt": "3cd8d046cf686ec3",
-      "hash": "ccfbe5f644037b6ddee55u2ac8d189466f1d544b8f759779392b20c26x49bu38",
+      "hash": "ccfbe5f644037b6ddee55a2ac8d189466f1d544b8f759779392b20c2649ba38",
       "createdAt": 1795875733556
     }
   },
@@ -49,14 +49,14 @@
   "settings": {
     "rate": 2000,
     "dailyLimit": 3,
-    "splits": {
+    "split": {
       "admin": 40,
       "partner1": 30,
       "partner2": 30
+    },
+    "binance": {
+      "uid": "",
+      "email": ""
     }
-  },
-  "binance": {
-    "uid": "",
-    "email": ""
   }
 }
